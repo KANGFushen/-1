@@ -1,0 +1,133 @@
+# ✨ AI 生活穿搭顾问
+
+> 基于 Gemini AI 的星座 · 穿搭 · 美食 · 运势每日指南  
+> Powered by Gemini 2.5 Flash · OpenWeather · Replicate FLUX
+
+---
+
+## 📁 项目结构
+
+```
+ai-style-advisor/
+├── index.html          # 前端主页（响应式，支持手机/平板/电脑）
+├── api/
+│   └── generate.js     # Vercel 后端函数（AI 效果图生成）
+├── package.json
+├── vercel.json         # Vercel 部署配置
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🚀 部署到 GitHub + Vercel
+
+### 第一步：上传到 GitHub
+
+1. 在 GitHub 创建一个新仓库（比如 `ai-style-advisor`）
+2. 在本地打开终端，执行：
+
+```bash
+cd ai-style-advisor
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/你的用户名/ai-style-advisor.git
+git push -u origin main
+```
+
+### 第二步：部署到 Vercel
+
+1. 打开 [vercel.com](https://vercel.com) 并登录（可以用 GitHub 账号）
+2. 点击 **Add New → Project**
+3. 选择你刚创建的 GitHub 仓库 `ai-style-advisor`
+4. Framework Preset 选 **Other**，其他保持默认
+5. 点击 **Deploy**
+
+### 第三步：配置环境变量（图片生成功能必需）
+
+部署完成后，进入项目设置：
+
+1. Vercel 项目页 → **Settings → Environment Variables**
+2. 添加如下变量：
+
+| 变量名 | 值 | 说明 |
+|---|---|---|
+| `REPLICATE_API_TOKEN` | `r8_xxxxxxxxxx` | [replicate.com](https://replicate.com) 的 API Token |
+
+3. 添加后点击 **Redeploy** 让配置生效
+
+---
+
+## 🔑 需要的 API Keys
+
+### 1. Gemini API Key（必需 — AI 大脑）
+- 前往 [Google AI Studio](https://aistudio.google.com)
+- 点击 **Get API key → Create API key**
+- 免费额度很充足，**此 key 填入 App 内的设置页，存储在你的浏览器本地**
+
+### 2. OpenWeather API Key（可选 — 天气）
+- 前往 [openweathermap.org](https://openweathermap.org/api)
+- 注册后在 **API Keys** 页面获取（免费版足够）
+- **此 key 同样填入 App 内设置页，存储在浏览器本地**
+
+### 3. Replicate API Token（可选 — 效果图生成）
+- 前往 [replicate.com](https://replicate.com)
+- 注册后进入 **Account Settings → API Tokens**
+- **此 key 配置在 Vercel 环境变量中**（不暴露给前端）
+
+> ⚠️ Gemini 和 OpenWeather 的 Key 保存在用户浏览器的 localStorage，不会经过你的服务器。
+
+---
+
+## 💻 本地开发
+
+```bash
+# 安装 Vercel CLI
+npm install
+
+# 创建 .env.local 文件，填入环境变量
+echo "REPLICATE_API_TOKEN=r8_你的token" > .env.local
+
+# 启动本地开发服务器（支持 /api 路由）
+npm run dev
+```
+
+打开 http://localhost:3000
+
+---
+
+## 📱 响应式说明
+
+| 设备 | 宽度 | 布局 |
+|---|---|---|
+| 手机 | < 640px | 单列，底部 CTA 按钮，弹窗从底部滑出 |
+| 平板 | 640–1023px | 更宽的卡片，仪表盘 4 列 |
+| 电脑 | ≥ 1024px | 左侧固定边栏（天气+语言+设置），内容区两列，弹窗居中显示 |
+
+---
+
+## 🛠 技术栈
+
+- **前端**: 纯 HTML + CSS + Vanilla JS（零依赖）
+- **AI 文字**: Gemini 2.5 Flash（客户端直连）
+- **AI 图片**: Replicate FLUX-schnell（通过 Vercel 后端代理）
+- **天气**: OpenWeatherMap API（客户端直连）
+- **部署**: Vercel（静态托管 + Serverless Functions）
+
+---
+
+## 📝 常见问题
+
+**Q: 图片一直显示"图片服务未配置"？**  
+A: 检查 Vercel 环境变量中是否正确填入了 `REPLICATE_API_TOKEN`，并重新部署。
+
+**Q: 天气获取不到？**  
+A: 确认已填入 OpenWeather Key，并允许浏览器定位权限。
+
+**Q: AI 回答的语言不对？**  
+A: 切换语言后重新生成。三种语言的 Prompt 都强制要求 AI 用对应语言回复。
+
+**Q: localStorage 存储衣橱图片溢出？**  
+A: 添加衣物时请使用压缩后的图片（< 500KB），或在设置中清空。
